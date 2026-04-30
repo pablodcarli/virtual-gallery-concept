@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Julian Vaneer | Whisper Riot Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#eae7e7",
+                      "on-tertiary-fixed": "#1d1c15",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#e7e2d7",
+                      "primary-container": "#ab6146",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#380d00",
+                      "surface-container-low": "#f6f3f2",
+                      "surface-container-highest": "#e5e2e1",
+                      "surface": "#fcf9f8",
+                      "inverse-primary": "#ffb59b",
+                      "surface-bright": "#fcf9f8",
+                      "surface-dim": "#dcd9d9",
+                      "on-secondary-fixed-variant": "#474747",
+                      "secondary-fixed-dim": "#c8c6c6",
+                      "on-primary-fixed-variant": "#73351d",
+                      "on-tertiary-container": "#fffbff",
+                      "on-primary-container": "#fffbff",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#f0eded",
+                      "outline": "#86736d",
+                      "secondary-fixed": "#e4e2e1",
+                      "inverse-on-surface": "#f3f0ef",
+                      "on-surface": "#1c1b1b",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e5e2e1",
+                      "outline-variant": "#d9c2ba",
+                      "on-secondary-container": "#656464",
+                      "primary-fixed": "#ffdbcf",
+                      "secondary-container": "#e4e2e1",
+                      "tertiary-container": "#77746b",
+                      "background": "#fcf9f8",
+                      "surface-tint": "#904b32",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "primary": "#8d4930",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#cbc6bc",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#313030",
+                      "on-surface-variant": "#54433e",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#ffb59b",
+                      "tertiary": "#5e5c53",
+                      "secondary": "#5f5e5e",
+                      "on-background": "#1c1b1b",
+                      "on-tertiary-fixed-variant": "#49473f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Noto Serif"],
+                      "body": ["Manrope"],
+                      "label": ["Manrope"]
+              }
+            },
+          }
+        }
+      </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #fcf9f8; color: #1c1b1b; }
+        .font-serif { font-family: 'Noto Serif', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        
+        .hero-canvas-overlay {
+            pointer-events: none;
+            mix-blend-mode: soft-light;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+          }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .liquid-mask {
+            mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), black 0%, transparent 50%);
+            -webkit-mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), black 0%, transparent 50%);
+        }
+      </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#fcf9f8]/80 dark:bg-[#1c1b1b]/80 backdrop-blur-md shadow-[0_20px_40px_rgba(28,27,27,0.04)]">
+<div class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto">
+<a class="text-xl md:text-2xl font-serif text-[#1c1b1b] dark:text-[#fcf9f8] tracking-widest uppercase flex flex-col md:flex-row md:items-baseline gap-1 md:gap-3" href="#">
+<span>Julian Vaneer</span>
+<span class="text-[10px] md:text-xs font-sans tracking-[0.2em] text-primary opacity-70">by Whisper Riot Gallery</span>
+</a>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-[#1c1b1b] dark:text-[#fcf9f8] relative after:content-[''] after:absolute after:-bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-[#8d4930] after:rounded-full font-serif text-lg tracking-tight hover:text-[#8d4930] transition-colors duration-300" href="#gallery">Gallery</a>
+<a class="text-[#5f5e5e] dark:text-[#d9c2ba] font-sans uppercase tracking-widest text-[10px] hover:text-[#8d4930] transition-colors duration-300" href="#about">About</a>
+<a class="text-[#5f5e5e] dark:text-[#d9c2ba] font-sans uppercase tracking-widest text-[10px] hover:text-[#8d4930] transition-colors duration-300" href="#contact">Contact</a>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[#8d4930] cursor-pointer" data-icon="menu">menu</span>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center pt-20 px-8 overflow-hidden bg-surface" id="hero-header">
+<div class="max-w-screen-2xl mx-auto w-full grid grid-cols-12 gap-8 items-center">
+<div class="col-span-12 lg:col-span-5 z-10 order-2 lg:order-1">
+<h2 class="font-label text-primary uppercase tracking-[0.3em] text-xs mb-6">Contemporary Archive</h2>
+<h1 class="font-headline text-5xl md:text-7xl lg:text-8xl text-on-surface mb-8 leading-[1.1] -ml-1">
+                    Julian <br/> <span class="italic text-primary">Vaneer</span>
+</h1>
+<p class="font-body text-secondary text-lg max-w-md leading-relaxed mb-10">
+                    Capturing the silent dialogue between light and earth. A collection of ephemeral moments preserved through texture and tone.
+                </p>
+<div class="flex items-center gap-6">
+<a class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-10 py-4 rounded-full font-label text-xs tracking-widest uppercase hover:shadow-xl transition-all duration-500" href="#gallery">View Archive</a>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-7 relative order-1 lg:order-2 group" id="hero-interactive-container">
+<div class="relative w-full aspect-[4/5] lg:aspect-[16/10] overflow-hidden rounded-md">
+<img alt="Featured work" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="Abstract expressionist painting with heavy impasto texture in terracotta, bone white, and charcoal grey, moody studio lighting" id="hero-main-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjKHBvbqCUpStpRdSKDBvADSwVrxZgmD62UM7laXtYo2_UK6gQ128veJc_Uh5uu7JhEx3LeMsNgWwLXKHQqhEeLrtW1a57O-kHUyRHZU813xnIc47DQvdg7-aWZXURWttC2ZC0WXt-9VzfqSVEZQ-Vil-Um_wJzOHZNBKMFh2ZOvE7zq89E4nJ7X8kCy0Z-WzWU5ckpJtl7ImKpVJXfs4qqraBLL_KAOgwueJ9UiPCRokMZT3_fjku5QsEDv71pB5ta_lTd9t6bhZ7"/>
+<!-- Interactive Particles Overlay -->
+<canvas class="absolute inset-0 w-full h-full hero-canvas-overlay" id="particle-canvas"></canvas>
+<div class="absolute inset-0 bg-on-surface/5"></div>
+</div>
+<!-- Asymmetric overlapping element -->
+<div class="hidden lg:block absolute -bottom-12 -left-12 bg-surface-container-lowest p-8 shadow-sm border border-outline-variant/10 max-w-xs z-20">
+<span class="font-label text-[10px] text-primary uppercase tracking-widest block mb-2">Current Exhibition</span>
+<p class="font-serif italic text-on-surface text-lg">"The Weight of Quietude"</p>
+<p class="font-body text-secondary text-xs mt-4">Oil on raw linen, 2024</p>
+</div>
+</div>
+</div>
+<script>
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    const container = document.getElementById('hero-interactive-container');
+    let particles = [];
+    let width, height;
+
+    function init() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        particles = [];
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 2 + 1,
+                vx: Math.random() * 0.5 - 0.25,
+                vy: Math.random() * 0.5 - 0.25,
+                color: Math.random() > 0.5 ? '#8d4930' : '#d9c2ba'
+            });
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+            
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = 0.4;
+            ctx.fill();
+        });
+        requestAnimationFrame(animate);
+    }
+
+    container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+        
+        particles.forEach(p => {
+            const dx = p.x - mouseX;
+            const dy = p.y - mouseY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 100) {
+                p.vx += dx * 0.001;
+                p.vy += dy * 0.001;
+            }
+        });
+    });
+
+    window.addEventListener('resize', init);
+    init();
+    animate();
+</script>
+</header>
+<!-- Gallery Section (Bento Grid) -->
+<section class="py-32 px-8 bg-surface" id="gallery">
+<div class="max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+<div class="max-w-xl">
+<h2 class="font-headline text-4xl md:text-5xl text-on-surface mb-6">The Gallery</h2>
+<p class="font-body text-secondary">A curated selection of works exploring the intersection of architectural form and organic decay.</p>
+</div>
+<div class="flex gap-4">
+<button class="font-label text-[10px] tracking-widest uppercase border-b border-primary text-on-surface pb-1">All Works</button>
+<button class="font-label text-[10px] tracking-widest uppercase text-secondary pb-1 hover:text-primary transition-colors">Paintings</button>
+<button class="font-label text-[10px] tracking-widest uppercase text-secondary pb-1 hover:text-primary transition-colors">Sculptures</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Large Featured Card -->
+<div class="md:col-span-8 group cursor-pointer">
+<div class="bg-surface-container-lowest overflow-hidden rounded-md transition-all duration-500 hover:shadow-[0_20px_40px_rgba(28,27,27,0.04)]">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Gallery Item" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Minimalist architectural photograph showing harsh shadows on a textured beige concrete wall with a single sliver of warm sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2JrzjXGdX2Ex45d2JDgyljLJdL1CZecSvkZJi4GQQQusKLWsWPrs3aQAlDOUkhEAfSVYq6wsVa-3xMKhZyBXgPbVXoSFOhxDPPE0p6VStjZ6Z_Mde47IGS1x7qyEphTvBsABatQtch-yD2mWLif5MAcKDczx37ihfXymJCRIH9-4RG5NFjuyQKdLTZkub1We_7l-VMvb5_B-2VboSXgh70ilDImL6dgOBLdQzjtixvWS7MgVbmbPJ_HBndMnipLoH2aFhB6SKn4ke"/>
+</div>
+<div class="p-8 flex justify-between items-center">
+<div>
+<h3 class="font-serif text-xl text-on-surface">Architectural Silence No. 4</h3>
+<p class="font-label text-[10px] text-secondary uppercase tracking-widest mt-1">Mixed Media, 2023</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Tall Card -->
+<div class="md:col-span-4 group cursor-pointer">
+<div class="bg-surface-container-lowest overflow-hidden rounded-md h-full transition-all duration-500 hover:shadow-[0_20px_40px_rgba(28,27,27,0.04)]">
+<div class="h-[calc(100%-88px)] overflow-hidden">
+<img alt="Gallery Item" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Macro detail of ancient book pages with visible fiber and aged yellowing, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBfx4H-CaHF91PMkpTKOZeQkQ6AEgf3PhV77YAyNzfKHJUYHiK245JYe1i0REcGZsPthxjL2EVGNuJW95bKSP-Kgg9WRmziP6vEUbP5GHT9X5sR1DbJWnfDAepPOCyGogV4lCsoa-NtNvTzQ1Vo0Wd58H0FtOJhk-FMqOhocH0uXMZv7annAN5p08T3kh0mXixTESr9_BeTVj_tHzpD8zj27Ea3zjgigRh01w9tK4P48tdDa6auVR98x0ErhXCaui_xsIcyhh9UMQn"/>
+</div>
+<div class="p-6">
+<h3 class="font-serif text-lg text-on-surface">The Vellum Series</h3>
+<p class="font-label text-[10px] text-secondary uppercase tracking-widest mt-1">Study on Paper, 2024</p>
+</div>
+</div>
+</div>
+<!-- Small Square 1 -->
+<div class="md:col-span-4 group cursor-pointer">
+<div class="bg-surface-container-lowest overflow-hidden rounded-md transition-all duration-500 hover:shadow-[0_20px_40px_rgba(28,27,27,0.04)]">
+<div class="aspect-square overflow-hidden">
+<img alt="Gallery Item" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Abstract charcoal and graphite sketch on cream paper with expressive thick lines and smudged textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlD_gBeAPn8aUFuUEVpCt8wrStcD8BXiIP9bgeRhzmFVcklk8WlrcJMuO_yV3AeSEE41JlTumE-xfnsCt4wZT8T7OGclq-IxXZ9im79Dry5DDdE3IbDRFWZ3LFbFvqETPkoYi2nKNliiLtPXR5hS59cHoYj4v0waSWpAzaELeCEFcFRZhU_q8VQNB5dE_q1xaZvj8zICyGmuEWs5GaLt3XEP9f4HQe8WcVgxCYY-aqznqW1Y41RrgA2k7HkhitFVBW0B_Nuw5OQCb9"/>
+</div>
+<div class="p-6">
+<h3 class="font-serif text-lg text-on-surface">Gestural Rhythm</h3>
+<p class="font-label text-[10px] text-secondary uppercase tracking-widest mt-1">Charcoal, 2022</p>
+</div>
+</div>
+</div>
+<!-- Medium Card -->
+<div class="md:col-span-8 group cursor-pointer">
+<div class="bg-surface-container-lowest overflow-hidden rounded-md transition-all duration-500 hover:shadow-[0_20px_40px_rgba(28,27,27,0.04)]">
+<div class="aspect-[21/9] overflow-hidden">
+<img alt="Gallery Item" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Wide shot of a desert landscape at dusk with soft terracotta dunes and a deep charcoal sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuEFT1YFQLkB_ZKUinTl-WJnzLRvn2ApUCXMfbNLKzwZVshCNxdJh22l1rXCIY4A5wcLhKFMcJ8Y9ipky9H6ROBdeX3AsEm3jM5WKH8hWdmLkSMc_4r-j9j2gkc1d5XE_cggC5CrNFaFjgwlnpzOqQlog6-oqjTwiIwOQHayTgR7kdElrhnWcjEFX06921l9o5B0bhic9WzhqBGU32dT08uXpNj3vAT_S5HlQcz7afqbCDFcE9SZ0fbjZ2AJ79-Ttn04ecGG60Vg69"/>
+</div>
+<div class="p-6 flex justify-between items-center">
+<div>
+<h3 class="font-serif text-lg text-on-surface">Ochre Horizon</h3>
+<p class="font-label text-[10px] text-secondary uppercase tracking-widest mt-1">Oil on Canvas, 2023</p>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="open_in_new">open_in_new</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-32 px-8 bg-surface-container" id="about">
+<div class="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+<div class="md:col-span-5 relative">
+<div class="aspect-[4/5] rounded-md overflow-hidden bg-surface shadow-lg">
+<img alt="Artist Portrait" class="w-full h-full object-cover grayscale opacity-90" data-alt="Professional portrait of a male artist in his 40s with a thoughtful expression, wearing a simple linen shirt, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGFBS3x2ACR6zSjUV-Bylu5VkR61uA3xvBsEHqSdjuIC8aMFdV5e3vO8Hb-cMnCBJuhVBN7UZKTH6DUvhEy5py19vHaphPrh3JFZEck0bLscIK1-7SrU1jAq0Nw5VP1djS7qBxeowq7IjmiZjugVZpdUGWGGt3S6BYaka5dHGHzTitBxtfWif9qb0YbKIw0xNrguNCsD0nDUz_KOyT40j2zRkYkgBlpIiQalYWXo5hcy4UWNioYCFyj43JZWN4yOHUsNRuaQoZpko2"/>
+</div>
+<div class="absolute -right-8 -bottom-8 w-48 h-48 bg-primary/10 -z-10 rounded-full"></div>
+</div>
+<div class="md:col-span-7">
+<span class="font-label text-primary uppercase tracking-[0.3em] text-xs mb-6 block">The Maker</span>
+<h2 class="font-headline text-4xl md:text-5xl text-on-surface mb-8">Julian Vaneer</h2>
+<div class="space-y-6 font-body text-secondary text-lg leading-relaxed max-w-2xl">
+<p>Born in the high deserts of the Southwest, Julian's work is an ongoing exploration of the "unseen weight" of empty spaces. His practice bridges the gap between traditional fine art and modern digital archives.</p>
+<p>With a background in both architecture and philosophy, Julian treats every canvas as a structural inquiry. His signature use of ochre and charcoal pigments is derived from earth collected during his travels, creating a literal connection between the land and the gallery wall.</p>
+<p class="italic font-serif text-on-surface-variant">"Art should not demand attention; it should wait for it. It is a slow conversation between the viewer and the void."</p>
+</div>
+<div class="mt-12 flex flex-wrap gap-8">
+<div>
+<p class="font-headline text-3xl text-on-surface">12+</p>
+<p class="font-label text-[10px] text-secondary uppercase tracking-widest">Solo Exhibitions</p>
+</div>
+<div>
+<p class="font-headline text-3xl text-on-surface">400+</p>
+<p class="font-label text-[10px] text-secondary uppercase tracking-widest">Works Archived</p>
+</div>
+<div>
+<p class="font-headline text-3xl text-on-surface">15</p>
+<p class="font-label text-[10px] text-secondary uppercase tracking-widest">Years of Practice</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Ubiquitous Contact Module -->
+<section class="relative py-48 px-8 bg-surface overflow-hidden" id="contact">
+<!-- Background decorative elements for "ubiquity" -->
+<div class="absolute inset-0 z-0">
+<div class="absolute top-0 left-1/4 w-px h-full bg-outline-variant/20"></div>
+<div class="absolute top-1/3 left-0 w-full h-px bg-outline-variant/20"></div>
+<div class="absolute bottom-1/4 right-0 w-full h-px bg-outline-variant/20"></div>
+<div class="absolute top-0 right-1/4 w-px h-full bg-outline-variant/20"></div>
+</div>
+<div class="relative z-10 max-w-screen-xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="text-left">
+<span class="font-label text-primary uppercase tracking-[0.4em] text-[10px] mb-8 block">Inquiries</span>
+<h2 class="font-headline text-5xl md:text-7xl text-on-surface mb-10">Start a <br/><span class="italic">Dialogue</span></h2>
+<p class="font-body text-secondary text-xl leading-relaxed max-w-md">For acquisitions, commissions, or private viewing inquiries. Our curator will respond within 48 hours.</p>
+<div class="mt-16 space-y-8">
+<div class="flex items-center gap-6">
+<span class="w-12 h-px bg-primary"></span>
+<span class="font-label text-[10px] uppercase tracking-widest">concierge@whisperriot.com</span>
+</div>
+<div class="flex items-center gap-6">
+<span class="w-12 h-px bg-primary"></span>
+<span class="font-label text-[10px] uppercase tracking-widest">+1 (212) 555-0198</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-10 md:p-16 rounded-md shadow-[40px_40px_80px_rgba(28,27,27,0.03)] border border-outline-variant/10">
+<form action="#" class="space-y-12">
+<div class="relative">
+<input class="peer w-full bg-transparent border-0 border-b border-outline-variant/40 focus:ring-0 focus:border-primary pt-6 pb-2 font-body transition-all" id="name" placeholder=" " type="text"/>
+<label class="absolute left-0 top-6 font-label text-[10px] text-secondary uppercase tracking-widest transition-all peer-focus:-top-2 peer-focus:text-primary peer-[:not(:placeholder-shown)]:-top-2" for="name">Full Name</label>
+</div>
+<div class="relative">
+<input class="peer w-full bg-transparent border-0 border-b border-outline-variant/40 focus:ring-0 focus:border-primary pt-6 pb-2 font-body transition-all" id="email" placeholder=" " type="email"/>
+<label class="absolute left-0 top-6 font-label text-[10px] text-secondary uppercase tracking-widest transition-all peer-focus:-top-2 peer-focus:text-primary peer-[:not(:placeholder-shown)]:-top-2" for="email">Email Address</label>
+</div>
+<div class="relative">
+<textarea class="peer w-full bg-transparent border-0 border-b border-outline-variant/40 focus:ring-0 focus:border-primary pt-6 pb-2 font-body resize-none transition-all" id="message" placeholder=" " rows="3"></textarea>
+<label class="absolute left-0 top-6 font-label text-[10px] text-secondary uppercase tracking-widest transition-all peer-focus:-top-2 peer-focus:text-primary peer-[:not(:placeholder-shown)]:-top-2" for="message">Your Message</label>
+</div>
+<button class="w-full bg-primary text-on-primary py-5 rounded-full font-label text-xs tracking-[0.2em] uppercase hover:bg-primary-container transition-all duration-500 flex items-center justify-center gap-3 group" type="submit">
+                Submit Inquiry
+                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-24 px-8 bg-[#f0eded] dark:bg-[#1c1b1b] border-t border-[#d9c2ba]/30">
+<div class="max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-16 items-start mb-20">
+<div class="text-center md:text-left">
+<span class="font-serif italic text-2xl text-[#1c1b1b] dark:text-[#fcf9f8] mb-4 block">Julian Vaneer</span>
+<p class="text-primary font-sans text-[10px] tracking-[0.3em] uppercase mb-6">Whisper Riot Gallery</p>
+<p class="text-[#5f5e5e] dark:text-[#d9c2ba] font-sans text-xs tracking-widest uppercase opacity-80 max-w-xs mx-auto md:mx-0">Original works curated for the discerning collector.</p>
+</div>
+<div class="flex flex-col items-center justify-center space-y-6">
+<p class="font-label text-[10px] uppercase tracking-[0.3em] text-secondary">Curate Your Experience</p>
+<a class="inline-flex items-center gap-4 bg-on-surface text-surface px-8 py-4 rounded-full font-label text-[10px] uppercase tracking-widest hover:bg-primary transition-all duration-300" href="#">
+                Get Your Own Gallery
+                <span class="material-symbols-outlined text-sm" data-icon="grid_view">grid_view</span>
+</a>
+</div>
+<div class="flex flex-col items-center md:items-end space-y-8">
+<p class="font-label text-[10px] uppercase tracking-[0.3em] text-secondary">Share This Archive</p>
+<div class="flex gap-6">
+<a class="w-12 h-12 flex items-center justify-center border border-outline-variant/30 rounded-full text-[#8d4930] hover:bg-primary hover:text-on-primary transition-all duration-300" href="#"><span class="material-symbols-outlined text-sm" data-icon="share">share</span></a>
+<a class="w-12 h-12 flex items-center justify-center border border-outline-variant/30 rounded-full text-[#8d4930] hover:bg-primary hover:text-on-primary transition-all duration-300" href="#"><span class="material-symbols-outlined text-sm" data-icon="mail">mail</span></a>
+<a class="w-12 h-12 flex items-center justify-center border border-outline-variant/30 rounded-full text-[#8d4930] hover:bg-primary hover:text-on-primary transition-all duration-300" href="#"><span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span></a>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 pt-12 border-t border-outline-variant/10">
+<p class="text-[#5f5e5e] dark:text-[#d9c2ba] font-sans text-[10px] tracking-widest uppercase opacity-60">© 2024 Julian Vaneer by Whisper Riot. All rights reserved.</p>
+<div class="flex gap-10">
+<a class="text-[#5f5e5e] dark:text-[#d9c2ba] font-sans text-[10px] tracking-widest uppercase hover:text-[#1c1b1b] dark:hover:text-[#fcf9f8] transition-colors" href="#">Privacy Policy</a>
+<a class="text-[#5f5e5e] dark:text-[#d9c2ba] font-sans text-[10px] tracking-widest uppercase hover:text-[#1c1b1b] dark:hover:text-[#fcf9f8] transition-colors" href="#">Terms of Service</a>
+<a class="text-[#5f5e5e] dark:text-[#d9c2ba] font-sans text-[10px] tracking-widest uppercase hover:text-[#1c1b1b] dark:hover:text-[#fcf9f8] transition-colors" href="#">Inquiries</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
